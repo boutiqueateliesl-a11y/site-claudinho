@@ -5,7 +5,9 @@ Para trocar telefone, domínio ou horário: edite as CONFIGURAÇÕES abaixo e ro
     python3 gerar_site.py
 Os arquivos .html, sitemap.xml e robots.txt são gravados na pasta public/.
 """
-import json, os, html
+import json, os, html, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from cenas import player
 
 # ===================== CONFIGURAÇÕES =====================
 DOMINIO = "https://boutiqueateliesl-a11y.github.io/site-claudinho"   # trocar pelo domínio próprio quando registrar
@@ -214,7 +216,7 @@ PAGINAS = [
 ]
 
 # ---------- partes comuns ----------
-FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">'
+FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">'
 
 GTAG_NOTE = '''<!-- Google Analytics 4 / Google Ads: cole aqui o código gtag.js da sua conta.
      main.js já envia os eventos "contact_whatsapp" e "generate_lead" quando gtag existir. -->'''
@@ -322,15 +324,16 @@ def home():
              "Site de um serviço de marido de aluguel e pequenos reparos domésticos. Mostra serviços, tabela de preços, bairros atendidos, perguntas frequentes e um formulário que abre o WhatsApp. Visual off-white com cores pastel, laranja e desenhos com traço feito à mão de um faz-tudo de boné em frente a uma ponte pênsil.")
     body = f'''
 <section class="band hero"><div class="wrap">
-<div class="txt">
 <h1>Marido de aluguel em <span class="risco">Florianópolis<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14c60-8 140-11 292-6" /></svg></span></h1>
-<p class="lead">Troca de chuveiro, suporte de TV, montagem de móveis e aqueles pequenos reparos que ficam na lista. Preço fechado antes, atendimento no mesmo dia ou no seguinte.</p>
+<div class="hero-grid">
+{player()}
+<div class="txt">
 <p class="quote">O Claude faz tudo, menos trocar seu chuveiro. Pra isso tem o Claudinho.”</p>
 <div class="ctas"><a class="btn wa" href="{wa_link("Olá, Claudinho! Quero um orçamento.")}">{WA_ICON}Chamar no WhatsApp</a><a class="btn ghost" href="#servicos">Ver serviços</a></div>
-<p class="seta"><svg viewBox="0 0 60 40" aria-hidden="true"><path d="M54 34C40 32 22 26 12 8M12 8l-1 12M12 8l11 4"/></svg>manda uma foto que o preço vem fechado!</p>
-<ul class="trust"><li>Preço fechado antes</li><li>Foto do antes e depois</li><li>Pix ou cartão</li><li>Ilha e Continente</li></ul>
+<p class="seta"><svg viewBox="0 0 60 40" aria-hidden="true"><path d="M54 34C40 32 22 26 12 8M12 8l-1 12M12 8l11 4"/></svg>manda uma foto que o orçamento vem fechado!</p>
+<ul class="trust"><li>Orçamento grátis</li><li>Foto do antes e depois</li><li>Pix ou cartão</li><li>Ilha e Continente</li></ul>
 </div>
-<div class="pic">{HERO_SVG}</div>
+</div>
 </div></section>
 
 <section class="band" id="servicos"><div class="wrap">
@@ -445,7 +448,8 @@ def main():
     with open(os.path.join(OUT, "favicon.svg"), "w", encoding="utf-8") as f:
         f.write(LOGO.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '))
     # imagem de compartilhamento 1200x630 (precisa de: pip install cairosvg)
-    hero = HERO_SVG.replace('<svg viewBox="0 0 600 520"', '<svg x="473" y="0" width="727" height="630" viewBox="0 0 600 520"')
+    from cenas import MONTAGEM
+    hero = MONTAGEM.replace('<svg class="tela t1" viewBox="0 0 400 300"', '<svg x="430" y="40" width="740" height="555" viewBox="0 0 400 300"')
     og = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
 <rect width="1200" height="630" fill="#FBF6EE"/>
 <g font-family="Nunito Sans, DejaVu Sans, sans-serif" font-weight="800" fill="#2B2A33">
