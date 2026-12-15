@@ -271,7 +271,7 @@ def head(title, desc, path, schemas, search):
 </head>
 <body data-wa="{WA}">
 <header class="top"><div class="wrap">
-<a class="logo" href="index.html" aria-label="Claudinho, página inicial">{LOGO}<span>Claudinho<small>marido de aluguel em Floripa</small></span></a>
+<a class="logo" href="index.html" aria-label="Claudinho, página inicial">{LOGO}<span>Claudinho<small>faz tudo em Floripa</small></span></a>
 <nav class="menu" aria-label="Principal"><a href="index.html#servicos">Serviços</a><a href="index.html#orcamento">Orçamento</a><a href="index.html#como">Como funciona</a><a href="index.html#bairros">Bairros</a><a href="index.html#duvidas">Dúvidas</a></nav>
 <a class="btn wa" href="{wa_link("Olá, Claudinho! Quero um orçamento.")}">{WA_ICON}WhatsApp</a>
 </div></header>
