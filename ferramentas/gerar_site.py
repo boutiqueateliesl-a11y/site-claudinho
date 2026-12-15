@@ -7,7 +7,6 @@ Os arquivos .html, sitemap.xml e robots.txt são gravados na pasta public/.
 """
 import json, os, html, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from cenas import player
 
 # ===================== CONFIGURAÇÕES =====================
 DOMINIO = "https://boutiqueateliesl-a11y.github.io/site-claudinho"   # trocar pelo domínio próprio quando registrar
@@ -310,6 +309,19 @@ def form_html(servico_padrao=""):
 <p class="note">Abre o WhatsApp com a mensagem pronta. Mande uma foto do serviço e o preço vem fechado.</p></div>
 </form>'''
 
+TAREFAS = ['Montar o guarda-roupa', 'Trocar o chuveiro', 'Trocar a torneira', 'Trocar a maçaneta', 'Instalar o suporte da TV', 'Pendurar os quadros', 'Instalar a cortina', 'Trocar a tomada', 'Consertar a descarga', 'Colocar a prateleira']
+
+def bloco():
+    itens = "".join(
+        '<li><span class="caixa" aria-hidden="true"><svg viewBox="0 0 30 30"><path class="q" d="M4 5.5L26 4l1 22-22 1.2z"/>'
+        '<path class="v" pathLength="100" d="M7.5 15.5l5.5 6.5L26.5 5"/></svg></span>'
+        f'<span class="txt">{t}<svg class="risco2" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">'
+        '<path pathLength="100" d="M0 6.5C22 3.5 48 7.5 72 4.5S94 5 100 4"/></svg></span></li>' for t in TAREFAS)
+    return ('<figure class="bloco" aria-label="Lista de tarefas da casa que o Claudinho resolve">'
+            '<span class="espiral" aria-hidden="true"></span>'
+            '<p class="bloco-titulo">Pra resolver em casa:</p>'
+            f'<ul class="lista">{itens}</ul><p class="carimbo" aria-hidden="true">Tudo feito!</p></figure>')
+
 # ---------- home ----------
 def home():
     svcs = "".join(
@@ -328,7 +340,7 @@ def home():
 <section class="band hero"><div class="wrap">
 <h1>Marido de aluguel em <span class="risco">Florianópolis<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14c60-8 140-11 292-6" /></svg></span></h1>
 <div class="hero-grid">
-{player()}
+{bloco()}
 <div class="txt">
 <p class="quote">O Claude faz tudo, menos trocar seu chuveiro. Pra isso tem o Claudinho.”</p>
 <div class="ctas"><a class="btn wa" href="{wa_link("Olá, Claudinho! Quero um orçamento.")}">{WA_ICON}Chamar no WhatsApp</a><a class="btn ghost" href="#servicos">Ver serviços</a></div>
