@@ -1,15 +1,11 @@
 /* Claudinho: off-white, pastéis e traço feito à mão */
-:root{color-scheme:light dark;
---bg:light-dark(#FBF6EE,#22212A);--ink:light-dark(#2B2A33,#F3EEE6);--soft:light-dark(#5b5866,#c9c3bb);
---or:#D97757;--or-ink:#2B2A33;
---peach:light-dark(#FADCC8,#4a332d);--sky:light-dark(#CFE3F2,#2b3a4a);--mint:light-dark(#D6EDDF,#2c3f36);--butter:light-dark(#FBEBB5,#47402a);
---card:light-dark(#ffffff,#2d2c36);--line:light-dark(#2B2A33,#F3EEE6);
---wob:255px 18px 225px 18px/18px 225px 18px 255px;--wob2:18px 225px 18px 255px/255px 18px 225px 18px}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#FBF6EE;--ink:#2B2A33;--soft:#5b5866;--peach:#FADCC8;--sky:#CFE3F2;--mint:#D6EDDF;--butter:#FBEBB5;--card:#ffffff;--line:#2B2A33;--dot:rgba(43,42,51,.05);--dash:#d9d2c6;--or:#D97757;--or-ink:#2B2A33;--wob:255px 18px 225px 18px/18px 225px 18px 255px;--wob2:18px 225px 18px 255px/255px 18px 225px 18px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#22212A;--ink:#F3EEE6;--soft:#c9c3bb;--peach:#4a332d;--sky:#2b3a4a;--mint:#2c3f36;--butter:#47402a;--card:#2d2c36;--line:#F3EEE6;--dot:rgba(255,255,255,.04);--dash:#4a4855}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#22212A;--ink:#F3EEE6;--soft:#c9c3bb;--peach:#4a332d;--sky:#2b3a4a;--mint:#2c3f36;--butter:#47402a;--card:#2d2c36;--line:#F3EEE6;--dot:rgba(255,255,255,.04);--dash:#4a4855}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito",system-ui,sans-serif;overflow-x:clip;
-background-image:radial-gradient(light-dark(rgba(43,42,51,.05),rgba(255,255,255,.04)) 1px,transparent 1.2px);background-size:22px 22px}
+background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:22px 22px}
 img,svg{max-width:100%;display:block}
 h1,h2,h3{font-family:"Fredoka","Nunito",system-ui,sans-serif;line-height:1.08;margin:0 0 .45em;font-weight:600}
 h1{font-size:clamp(36px,5.4vw,56px)}h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:22px;line-height:1.2;font-weight:600}
@@ -82,7 +78,7 @@ a.svc:hover svg{transform:rotate(-8deg) scale(1.06)}
 .mint{background:var(--mint);border-block:2.5px solid var(--line)}
 .nota{background:var(--card);border:2.5px solid var(--line);border-radius:var(--wob2);box-shadow:5px 6px 0 var(--line);padding:clamp(18px,3vw,36px);margin-top:26px;transform:rotate(-.4deg)}
 .prices{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:0 48px}
-.prices li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:13px 0;border-bottom:2px dashed light-dark(#d9d2c6,#4a4855)}
+.prices li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:13px 0;border-bottom:2px dashed var(--dash)}
 .prices b{font:600 25px/1 "Fredoka",sans-serif;white-space:nowrap;color:var(--or)}
 .note{font-size:15px;color:var(--soft);margin-top:18px}
 /* passos */
