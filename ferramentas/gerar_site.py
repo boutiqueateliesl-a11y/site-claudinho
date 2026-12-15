@@ -312,15 +312,17 @@ def form_html(servico_padrao=""):
 TAREFAS = ['Montar o guarda-roupa', 'Trocar o chuveiro', 'Trocar a torneira', 'Trocar a maçaneta', 'Instalar o suporte da TV', 'Pintar o apartamento', 'Pendurar os quadros', 'Instalar a cortina', 'Trocar a tomada', 'Consertar a descarga']
 
 def bloco():
-    itens = "".join(
-        '<li><span class="caixa" aria-hidden="true"><svg viewBox="0 0 30 30"><path class="q" d="M4 5.5L26 4l1 22-22 1.2z"/>'
-        '<path class="v" pathLength="100" d="M7.5 15.5l5.5 6.5L26.5 5"/></svg></span>'
-        f'<span class="txt">{t}<svg class="risco2" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">'
-        '<path pathLength="100" d="M0 6.5C22 3.5 48 7.5 72 4.5S94 5 100 4"/></svg></span></li>' for t in TAREFAS)
+    def item(t):
+        return ('<li><span class="caixa" aria-hidden="true"><svg viewBox="0 0 30 30"><path class="q" d="M4 5.5L26 4l1 22-22 1.2z"/>'
+                '<path class="v" pathLength="100" d="M7.5 15.5l5.5 6.5L26.5 5"/></svg></span>'
+                f'<span class="txt">{t}<svg class="risco2" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">'
+                '<path pathLength="100" d="M0 6.5C22 3.5 48 7.5 72 4.5S94 5 100 4"/></svg></span></li>')
+    folhas = ""
+    for n, (titulo, lote) in enumerate([("Pra resolver em casa:", TAREFAS[:5]), ("E ainda:", TAREFAS[5:])]):
+        folhas += (f'<div class="folha{" cima" if n == 0 else ""}"><p class="bloco-titulo">{titulo}<span class="pag">{n + 1}/2</span></p>'
+                   f'<ul class="lista">{"".join(item(t) for t in lote)}</ul><p class="carimbo" aria-hidden="true">Feito!</p></div>')
     return ('<figure class="bloco" aria-label="Lista de tarefas da casa que o Claudinho resolve">'
-            '<span class="espiral" aria-hidden="true"></span>'
-            '<p class="bloco-titulo">Pra resolver em casa:</p>'
-            f'<ul class="lista">{itens}</ul><p class="carimbo" aria-hidden="true">Tudo feito!</p></figure>')
+            f'<span class="espiral" aria-hidden="true"></span><div class="folhas">{folhas}</div></figure>')
 
 # ---------- home ----------
 def home():

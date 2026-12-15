@@ -23,18 +23,25 @@
   const y = document.getElementById('ano');
   if (y) y.textContent = new Date().getFullYear();
 
-  // Bloco de notas: risca cada tarefa e marca como feita
+  // Bloco de notas: 2 folhas de 5 tarefas; risca uma a uma, carimba e vira a folha
   const bl = document.querySelector('.bloco');
   if (bl) {
-    const it = [...bl.querySelectorAll('.lista li')];
+    const fs = [...bl.querySelectorAll('.folha')];
     const calmo = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let k = 0, t = null;
+    let f = 0, k = 0, t = null;
+    const limpa = el => { el.classList.add('zera'); el.classList.remove('vira', 'pronto', 'cima'); el.querySelectorAll('li').forEach(l => l.classList.remove('feito')); el.offsetWidth; el.classList.remove('zera'); };
     const tick = () => {
-      if (k < it.length) { bl.classList.remove('zera'); it[k++].classList.add('feito'); t = setTimeout(tick, 850); }
-      else if (!bl.classList.contains('pronto')) { bl.classList.add('pronto'); t = setTimeout(tick, 2800); }
-      else { bl.classList.add('zera'); bl.classList.remove('pronto'); it.forEach(l => l.classList.remove('feito')); k = 0; t = setTimeout(tick, 1100); }
+      const fo = fs[f], it = fo.querySelectorAll('li');
+      if (k < it.length) { it[k++].classList.add('feito'); t = setTimeout(tick, 850); }
+      else if (!fo.classList.contains('pronto')) { fo.classList.add('pronto'); t = setTimeout(tick, 2200); }
+      else {
+        const prox = (f + 1) % fs.length;
+        fs[prox].style.zIndex = 1; fo.classList.add('vira');
+        setTimeout(() => { limpa(fo); fo.style.zIndex = 0; fs[prox].classList.add('cima'); fs[prox].style.zIndex = ''; fo.style.zIndex = ''; }, 700);
+        f = prox; k = 0; t = setTimeout(tick, 1300);
+      }
     };
-    if (calmo) { it.forEach(l => l.classList.add('feito')); bl.classList.add('pronto'); }
+    if (calmo) { fs[0].querySelectorAll('li').forEach(l => l.classList.add('feito')); fs[0].classList.add('pronto'); }
     else {
       t = setTimeout(tick, 900);
       document.addEventListener('visibilitychange', () => { clearTimeout(t); if (!document.hidden) t = setTimeout(tick, 900); });
