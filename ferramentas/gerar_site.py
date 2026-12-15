@@ -8,7 +8,7 @@ Os arquivos .html, sitemap.xml e robots.txt são gravados na pasta public/.
 import json, os, html
 
 # ===================== CONFIGURAÇÕES =====================
-DOMINIO = "https://site-claudinho.netlify.app"   # trocar pelo domínio próprio quando registrar
+DOMINIO = "https://boutiqueateliesl-a11y.github.io/site-claudinho"   # trocar pelo domínio próprio quando registrar
 WA = "5511942241008"                       # WhatsApp: 55 + DDD + número, só dígitos
 TEL_VISIVEL = "(11) 94224-1008"           # como o número aparece no site
 TEL_SCHEMA = "+55-11-94224-1008"

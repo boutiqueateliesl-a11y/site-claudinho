@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://site-claudinho.netlify.app/sitemap.xml
+Sitemap: https://boutiqueateliesl-a11y.github.io/site-claudinho/sitemap.xml
