@@ -309,7 +309,7 @@ def form_html(servico_padrao=""):
 <p class="note">Abre o WhatsApp com a mensagem pronta. Mande uma foto do serviço e o preço vem fechado.</p></div>
 </form>'''
 
-TAREFAS = ['Montar o guarda-roupa', 'Trocar o chuveiro', 'Trocar a torneira', 'Trocar a maçaneta', 'Instalar o suporte da TV', 'Pendurar os quadros', 'Instalar a cortina', 'Trocar a tomada', 'Consertar a descarga', 'Colocar a prateleira']
+TAREFAS = ['Montar o guarda-roupa', 'Trocar o chuveiro', 'Trocar a torneira', 'Trocar a maçaneta', 'Instalar o suporte da TV', 'Pintar o apartamento', 'Pendurar os quadros', 'Instalar a cortina', 'Trocar a tomada', 'Consertar a descarga']
 
 def bloco():
     itens = "".join(
