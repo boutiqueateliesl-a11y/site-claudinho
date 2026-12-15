@@ -1,97 +1,150 @@
-"""Cenas animadas do topo do site: o Claudinho em ação, em traço de linha (estilo caderno de esboço)."""
+"""Antes e depois do Claudinho, em traço de lápis. Cada atividade tem uma cena 'antes' e uma 'depois'."""
+import math
+from lapis import Desenho
 
-K = "#2B2A33"      # tinta
-P = "#FBF6EE"      # papel
-OR = "#D97757"     # laranja
+MANTEIGA, CEU, MENTA, PESSEGO = "#F2D372", "#8FBCE0", "#9ED1B2", "#F2A98A"
+LARANJA, MADEIRA, METAL, AGUA, BRANCO = "#D97757", "#E0B57E", "#B9C4D2", "#5E9BD1", "#FFFFFF"
 
-def braco(pts, w=26):
-    """Manga laranja com contorno de tinta + mão em linha. pts = caminho do ombro até a mão."""
-    (x0, y0), (x1, y1), (x2, y2) = pts
-    d = f"M{x0} {y0}Q{x1} {y1} {x2} {y2}"
-    hx, hy = pts[-1]
-    return (f'<path d="{d}" stroke="{K}" stroke-width="{w+5}" stroke-linecap="round" fill="none"/>'
-            f'<path d="{d}" stroke="{OR}" stroke-width="{w}" stroke-linecap="round" fill="none"/>'
-            f'<path d="M{hx-13} {hy+2}c-1-10 6-17 15-16 9 1 14 9 12 18-2 8-10 12-18 10-6-1-9-6-9-12z" fill="{P}" stroke="{K}" stroke-width="2.5"/>'
-            f'<path d="M{hx-6} {hy-8}l2 9M{hx+1} {hy-10}l1 9" stroke="{K}" stroke-width="2" stroke-linecap="round"/>')
+def chao(d, y=262):
+    d.linha([(30, y), (370, y)])
 
-LN = f'fill="none" stroke="{K}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"'
+def brilho(d, x, y, s=1.0):
+    d.linha([(x, y - 12 * s), (x, y + 12 * s)], cor=LARANJA); d.linha([(x - 12 * s, y), (x + 12 * s, y)], cor=LARANJA)
+    d.linha([(x - 6 * s, y - 6 * s), (x + 6 * s, y + 6 * s)], cor=LARANJA, peso=.7); d.linha([(x - 6 * s, y + 6 * s), (x + 6 * s, y - 6 * s)], cor=LARANJA, peso=.7)
 
-def svg(i, titulo, corpo):
-    return (f'<svg class="tela t{i}" viewBox="0 0 400 300" role="img" aria-label="{titulo}">{corpo}</svg>')
+def gota(d, x, y, cor=AGUA):
+    d.forma([(x, y - 9), (x + 5, y), (x + 3, y + 5), (x - 3, y + 5), (x - 5, y)], cor)
 
-MONTAGEM = svg(1, "Claudinho montando um guarda-roupa", f'''
-<path d="M70 150c0-62 50-112 112-112s112 50 112 112-50 108-112 108S70 212 70 150z" fill="#FBEBB5"/>
-<g {LN}>
- <path d="M40 262h320"/>
- <rect x="110" y="42" width="128" height="218" rx="3" fill="{P}"/>
- <path d="M174 42v218M118 110h48M118 172h48M182 120h48"/>
- <path d="M238 46l42 16v190l-42 8" fill="{P}"/><circle cx="271" cy="158" r="3"/>
- <path d="M60 256l34-10 26 8-34 10z"/><path d="M70 254l20-6"/>
- <path d="M300 258l8-4M318 260l4-6M286 262l7 1"/>
-</g>
-<g class="vibra">
- <g {LN}>
-  <path d="M296 76h48a10 10 0 0 1 10 10v6a10 10 0 0 1-10 10h-48z" fill="{OR}"/>
-  <path d="M284 80h12v18h-12z" fill="#FBEBB5"/>
-  <path d="M284 89h-34" stroke-width="3.5"/>
-  <path d="M312 102l-5 44h24l3-44" fill="{P}"/>
-  <path d="M302 146h36v14h-36z" fill="{K}"/>
- </g>
- <g class="faisca" stroke="{OR}" stroke-width="2.5" stroke-linecap="round"><path d="M246 78l-7-6M244 100l-7 6M242 89h-9"/></g>
- {braco([(400, 176), (366, 168), (322, 126)])}
-</g>''')
+# ---------- 1. montagem de móveis ----------
+def montagem_antes():
+    d = Desenho(11); d.mancha(200, 150, 112, MANTEIGA); chao(d)
+    d.forma(d.ret(86, 172, 150, 90), MADEIRA)
+    d.linha([(86, 200), (236, 200)]); d.forma(d.ret(104, 216, 40, 26), BRANCO)
+    d.linha([(206, 246), (206, 222)]); d.linha([(199, 229), (206, 222), (213, 229)])
+    d.forma([(106, 172), (226, 168), (224, 122), (108, 127)], MADEIRA); d.linha([(107, 149), (225, 145)])
+    d.forma([(262, 262), (278, 262), (334, 88), (318, 84)], MADEIRA)
+    d.forma([(38, 258), (78, 247), (104, 256), (62, 268)], BRANCO)
+    for x, y in [(298, 256), (316, 250), (330, 258), (288, 248)]:
+        d.linha([(x, y), (x + 6, y - 4)], peso=1.3)
+    return d
 
-CHUVEIRO = svg(2, "Claudinho trocando um chuveiro", f'''
-<path d="M104 140c0-64 52-114 116-114s114 52 114 114-50 116-114 116-116-52-116-116z" fill="#CFE3F2"/>
-<g stroke="{K}" stroke-width="1.5" opacity=".18"><path d="M90 30v250M142 30v250M194 30v250M246 30v250M298 30v250M350 30v250M60 60h320M60 112h320M60 164h320M60 216h320M60 268h320"/></g>
-<g {LN}>
- <path d="M246 0v74" stroke-width="7"/><path d="M246 0v74" stroke="#E7ECF2" stroke-width="2.5"/>
- <path d="M200 98c0-14 20-22 46-22s46 8 46 22z" fill="#E7ECF2"/><path d="M200 98h92"/>
- <path d="M306 66a28 28 0 0 1 8 34" stroke="{OR}"/><path d="M308 96l6 5 4-8" stroke="{OR}"/>
-</g>
-<g class="agua" stroke="#5E9BD1" stroke-width="3" stroke-linecap="round"><path class="a1" d="M212 110v12"/><path class="a2" d="M228 112v12"/><path class="a3" d="M246 110v12"/><path class="a4" d="M264 112v12"/><path class="a5" d="M280 110v12"/></g>
-<g class="gira">{braco([(70, 300), (100, 190), (196, 108)])}</g>''')
+def montagem_depois():
+    d = Desenho(12); d.mancha(200, 150, 112, MANTEIGA); chao(d)
+    d.forma(d.ret(112, 40, 176, 12), MADEIRA)
+    d.forma(d.ret(120, 52, 160, 206), BRANCO)
+    d.linha([(200, 52), (200, 258)])
+    d.linha([(192, 146), (192, 168)], peso=1.4); d.linha([(208, 146), (208, 168)], peso=1.4)
+    d.forma(d.ret(128, 258, 12, 6), MADEIRA); d.forma(d.ret(260, 258, 12, 6), MADEIRA)
+    brilho(d, 316, 70); brilho(d, 92, 108, .7)
+    return d
 
-TV = svg(3, "Claudinho instalando um suporte de TV", f'''
-<path d="M84 150c0-62 52-112 116-112s116 50 116 112-52 110-116 110S84 212 84 150z" fill="#D6EDDF"/>
-<g class="tv">
- <g {LN}>
-  <rect x="88" y="84" width="224" height="132" rx="6" fill="{K}"/>
-  <rect x="96" y="92" width="208" height="116" rx="3" fill="{P}"/>
-  <path d="M118 112l40 60M150 110l26 38" stroke="#CFE3F2" stroke-width="6"/>
-  <rect x="150" y="62" width="100" height="16" rx="4" fill="#FBEBB5"/>
-  <rect x="186" y="65" width="28" height="10" rx="5" fill="#fff"/>
-  <path d="M196 65v10M204 65v10" stroke-width="1.5"/>
- </g>
- <circle class="bolha" cx="200" cy="70" r="3.5" fill="{OR}"/>
-</g>
-<g {LN}><path d="M176 216v24M224 216v24"/><path d="M150 252l4 5M246 250l-3 6M200 258v6" stroke-width="2"/></g>
-{braco([(400, 210), (360, 196), (318, 160)])}''')
+# ---------- 2. chuveiro ----------
+def azulejos(d):
+    for x in range(88, 360, 52):
+        d.partes.append(f'<path d="M{x} 30V280" stroke="#2B2A33" stroke-width="1" opacity=".14"/>')
+    for y in range(58, 290, 52):
+        d.partes.append(f'<path d="M50 {y}H370" stroke="#2B2A33" stroke-width="1" opacity=".14"/>')
 
-TORNEIRA = svg(4, "Claudinho consertando uma torneira", f'''
-<path d="M90 160c0-60 50-110 112-110s110 50 110 110-48 104-110 104S90 220 90 160z" fill="#FADCC8"/>
-<g {LN}>
- <path d="M40 200h320"/>
- <path d="M104 200c10 56 60 76 98 76s88-20 98-76" fill="{P}"/>
- <path d="M206 184h28v16h-28z" fill="#E7ECF2"/>
- <path d="M220 184v-44c0-26-20-30-34-30h-28v14h26c8 0 12 4 12 14v46" fill="#E7ECF2"/>
- <path d="M220 150h30v9h-30z" fill="#E7ECF2"/>
- <path d="M158 110v14"/>
-</g>
-<path class="pinga" d="M158 132q-4 8 0 11q4-3 0-11z" fill="#5E9BD1"/>
-<g class="chave">
- <path d="M244 194l78 34" stroke="{K}" stroke-width="15" stroke-linecap="round"/>
- <path d="M244 194l78 34" stroke="#9aa8ba" stroke-width="10" stroke-linecap="round"/>
- <path d="M226 184a14 14 0 1 0 24 14l-8-4a6 6 0 1 1-8-6z" fill="#9aa8ba" stroke="{K}" stroke-width="2.5" stroke-linejoin="round"/>
- {braco([(400, 290), (360, 262), (318, 230)])}
-</g>''')
+def ducha(d):
+    d.forma(d.ret(240, 0, 10, 76), METAL)
+    arco = [(245 - 47 * math.cos(k / 12 * math.pi), 100 - 24 * math.sin(k / 12 * math.pi)) for k in range(13)]
+    d.forma(arco, METAL)
 
-CENAS = [MONTAGEM, CHUVEIRO, TV, TORNEIRA]
-LEGENDAS = ["montando um guarda-roupa", "trocando um chuveiro", "instalando o suporte da TV", "consertando a torneira"]
+def chuveiro_antes():
+    d = Desenho(21); d.mancha(222, 146, 116, CEU); azulejos(d); ducha(d)
+    gota(d, 232, 128); gota(d, 258, 150)
+    d.linha([(150, 210), (168, 228)], peso=1.2); d.linha([(168, 210), (150, 228)], peso=1.2)
+    return d
+
+def chuveiro_depois():
+    d = Desenho(22); d.mancha(222, 146, 116, CEU); azulejos(d); ducha(d)
+    for i, x in enumerate(range(210, 286, 12)):
+        d.linha([(x, 112 + i % 2 * 6), (x - 10 + i * 3, 236)], cor=AGUA, peso=.9)
+    for x in (150, 320):
+        d.linha([(x, 140), (x - 8, 124), (x + 4, 110), (x - 4, 94)], cor="#9aa8ba", peso=.9)
+    brilho(d, 120, 70, .8)
+    return d
+
+# ---------- 3. suporte de TV ----------
+def tv_antes():
+    d = Desenho(31); d.mancha(200, 150, 112, MENTA); chao(d)
+    d.forma([(212, 262), (338, 262), (352, 170), (230, 162)], "#3a3945")
+    d.forma([(222, 254), (332, 254), (344, 178), (236, 171)], BRANCO)
+    d.forma(d.ret(86, 228, 74, 34), MADEIRA); d.linha([(86, 240), (160, 240)])
+    for x, y in [(160, 96), (240, 96)]:
+        d.linha([(x - 6, y - 6), (x + 6, y + 6)], peso=1.1); d.linha([(x - 6, y + 6), (x + 6, y - 6)], peso=1.1)
+    return d
+
+def tv_depois():
+    d = Desenho(32); d.mancha(200, 150, 112, MENTA); chao(d)
+    d.forma(d.ret(86, 82, 228, 134), "#3a3945")
+    d.forma(d.ret(95, 91, 210, 116), BRANCO)
+    d.linha([(118, 110), (152, 160)], cor=CEU, peso=1.6); d.linha([(146, 108), (170, 142)], cor=CEU, peso=1.6)
+    d.forma(d.ret(150, 60, 100, 16), MANTEIGA); d.forma(d.ret(186, 63, 28, 10), BRANCO)
+    d.forma(d.circ_pts(200, 68, 3.5, 10), LARANJA, linha=False)
+    brilho(d, 336, 70, .8)
+    return d
+
+# ---------- 4. torneira ----------
+def pia(d):
+    d.linha([(40, 200), (360, 200)])
+    d.forma([(104, 200), (300, 200), (284, 240), (250, 266), (202, 274), (154, 266), (120, 240)], BRANCO)
+    d.forma(d.ret(206, 184, 28, 16), METAL)
+    d.forma([(212, 184), (228, 184), (228, 136), (220, 112), (196, 106), (156, 106), (156, 122), (192, 122), (208, 128), (212, 140)], METAL)
+    d.forma(d.ret(228, 146, 32, 10), METAL)
+
+def torneira_antes():
+    d = Desenho(41); d.mancha(204, 160, 110, PESSEGO); pia(d)
+    for y in (140, 168, 196):
+        gota(d, 160, y)
+    d.forma(d.circ_pts(176, 232, 26, 20, .12), AGUA, linha=False)
+    return d
+
+def torneira_depois():
+    d = Desenho(42); d.mancha(204, 160, 110, PESSEGO); pia(d)
+    d.forma([(282, 196), (352, 172), (356, 182), (290, 204)], METAL, peso=.9)
+    brilho(d, 136, 140, .8); brilho(d, 312, 120, .6)
+    return d
+
+# ---------- final ----------
+def final():
+    d = Desenho(51)
+    for cx, cy, r, c in [(130, 120, 70, MANTEIGA), (270, 110, 64, CEU), (120, 220, 58, MENTA), (290, 220, 66, PESSEGO)]:
+        d.mancha(cx, cy, r, c)
+    chao(d, 266)
+    d.forma([(232, 168), (248, 60), (262, 62), (248, 170)], MADEIRA)
+    d.forma(d.ret(238, 46, 34, 18), METAL)
+    d.forma([(150, 170), (128, 86), (140, 82), (164, 168)], LARANJA)
+    d.forma([(124, 88), (116, 66), (128, 62), (136, 84)], METAL)
+    d.forma([(186, 170), (196, 74), (208, 75), (200, 170)], METAL)
+    d.forma(d.circ_pts(202, 70, 12, 14, .05), METAL)
+    d.forma(d.ret(100, 166, 200, 22), LARANJA)
+    d.forma(d.ret(108, 188, 184, 76), LARANJA)
+    d.linha([(170, 166), (174, 146), (226, 146), (230, 166)], peso=1.4)
+    d.forma(d.ret(186, 206, 28, 14), BRANCO)
+    return d
+
+ATIVIDADES = [
+    ("Montagem de móveis", montagem_antes, montagem_depois, "caixas do móvel no chão", "guarda-roupa montado"),
+    ("Troca de chuveiro", chuveiro_antes, chuveiro_depois, "chuveiro pingando frio", "chuveiro novo com água quente"),
+    ("Suporte de TV", tv_antes, tv_depois, "TV encostada no chão", "TV na parede, nivelada"),
+    ("Conserto de torneira", torneira_antes, torneira_depois, "torneira vazando", "torneira consertada"),
+]
+TODAS = [(a, b) for _, a, b, _, _ in ATIVIDADES] + [(final, None)]
 
 def player():
-    leg = "".join(f'<li class="l{i}">{t}</li>' for i, t in enumerate(LEGENDAS, 1))
-    pontos = "".join(f'<i class="p{i}"></i>' for i in range(1, 5))
-    return (f'<figure class="player"><div class="telas">{"".join(CENAS)}</div>'
-            f'<figcaption><span class="agora">Agora o Claudinho está</span><ol class="legendas">{leg}</ol>'
-            f'<span class="pontos" aria-hidden="true">{pontos}</span></figcaption></figure>')
+    cenas = []
+    for i, (nome, a, b, la, lb) in enumerate(ATIVIDADES):
+        cenas.append(
+            f'<div class="cena{" atual" if i == 0 else ""}" data-n="{i}">'
+            f'{a().svg("antes", "Antes: " + la)}{b().svg("depois", "Depois: " + lb)}'
+            f'<span class="cortina" aria-hidden="true"></span>'
+            f'<span class="tag tag-antes">antes</span><span class="tag tag-depois">depois</span>'
+            f'<p class="nome">{nome}</p></div>')
+    cenas.append(f'<div class="cena fim" data-n="4">{final().svg("depois", "Caixa de ferramentas do Claudinho")}'
+                 f'<p class="nome">…e muito mais. Fazemos tudo!</p></div>')
+    nomes = [a[0] for a in ATIVIDADES] + ["Fazemos tudo"]
+    pontos = "".join(f'<button type="button" class="ponto{" on" if i == 0 else ""}" data-ir="{i}" aria-label="Ver {n}"></button>'
+                     for i, n in enumerate(nomes))
+    return (f'<figure class="player" aria-label="Antes e depois dos serviços do Claudinho">'
+            f'<div class="telas">{"".join(cenas)}</div><div class="pontos">{pontos}</div></figure>')

@@ -20,8 +20,10 @@ PROMO = "Lançamento: 15% de desconto no primeiro serviço. Fale com o Claudinho
 DATA = "2026-12-15"
 # =========================================================
 
+import hashlib
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public")
 e = html.escape
+VER = hashlib.md5(b"".join(open(os.path.join(OUT, f), "rb").read() for f in ("style.css", "main.js"))).hexdigest()[:8]
 
 def wa_link(msg):
     from urllib.parse import quote
@@ -264,7 +266,7 @@ def head(title, desc, path, schemas, search):
 <meta name="color-scheme" content="only light">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 {FONTS}
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v={VER}">
 {GTAG_NOTE}
 {"".join(ld(s) for s in schemas)}
 </head>
@@ -287,7 +289,7 @@ def footer():
 <div><h3>Atendemos</h3><p>Ilha e Continente: Centro, Trindade, Itacorubi, Lagoa da Conceição, Campeche, Ingleses, Canasvieiras, Jurerê, Estreito, Coqueiros e região.</p></div>
 </div><p class="wrap note" style="margin-top:24px">© <span id="ano">2026</span> Claudinho. A Claudinho não tem vínculo com a Anthropic; o bordão é só uma piada com o nome.</p></footer>
 <a class="wafloat" href="{wa_link("Olá, Claudinho! Quero um orçamento.")}" aria-label="Chamar o Claudinho no WhatsApp" >{WA_ICON}</a>
-<script src="main.js" defer></script>
+<script src="main.js?v={VER}" defer></script>
 </body>
 </html>
 '''
@@ -448,8 +450,8 @@ def main():
     with open(os.path.join(OUT, "favicon.svg"), "w", encoding="utf-8") as f:
         f.write(LOGO.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '))
     # imagem de compartilhamento 1200x630 (precisa de: pip install cairosvg)
-    from cenas import MONTAGEM
-    hero = MONTAGEM.replace('<svg class="tela t1" viewBox="0 0 400 300"', '<svg x="430" y="40" width="740" height="555" viewBox="0 0 400 300"')
+    from cenas import montagem_depois
+    hero = montagem_depois().svg().replace('<svg class="" viewBox="0 0 400 300" aria-hidden="true">', '<svg x="430" y="40" width="740" height="555" viewBox="0 0 400 300">')
     og = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
 <rect width="1200" height="630" fill="#FBF6EE"/>
 <g font-family="Nunito Sans, DejaVu Sans, sans-serif" font-weight="800" fill="#2B2A33">
