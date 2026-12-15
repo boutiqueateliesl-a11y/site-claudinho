@@ -259,6 +259,7 @@ def head(title, desc, path, schemas, search):
 <meta property="og:url" content="{url}"><meta property="og:image" content="{DOMINIO}/og-claudinho.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#D97757">
+<meta name="color-scheme" content="only light">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 {FONTS}
 <link rel="stylesheet" href="style.css">
