@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://claudinho-floripa.netlify.app/sitemap.xml
